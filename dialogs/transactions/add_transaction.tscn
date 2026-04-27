@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://xvqto7rsx2d3"]
 
-[ext_resource type="Script" uid="uid://cxaa2euxsgjac" path="res://add_transaction.gd" id="1_26vjx"]
-[ext_resource type="PackedScene" uid="uid://dbbds3vqklgk7" path="res://payer_option_button.tscn" id="2_gpfck"]
+[ext_resource type="Script" uid="uid://cxaa2euxsgjac" path="res://dialogs/transactions/add_transaction.gd" id="1_26vjx"]
+[ext_resource type="PackedScene" uid="uid://dbbds3vqklgk7" path="res://presets/payer_option_button.tscn" id="2_gpfck"]
 
 [node name="AddTransaction" type="Control"]
 layout_mode = 3

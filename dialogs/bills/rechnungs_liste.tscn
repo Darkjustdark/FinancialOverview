@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://c8cy5swansarf"]
 
-[ext_resource type="Script" uid="uid://dch8mfb58m7kt" path="res://rechnungs_liste.gd" id="1_3s55q"]
+[ext_resource type="Script" uid="uid://dch8mfb58m7kt" path="res://dialogs/bills/rechnungs_liste.gd" id="1_3s55q"]
 
 [node name="RechnungsListe" type="Control"]
 layout_mode = 3

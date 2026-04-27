@@ -22,13 +22,13 @@ func _ready():
 
 func _add_names_to_container():
 	for rechnung in list_of_rechnung:
-		var button = load("res://button_blueprint.tscn").instantiate()
+		var button = load("res://presets/button_blueprint.tscn").instantiate()
 		button.text = rechnung.name
 		button.pressed.connect(_on_edit_button_pressed.bind(button))
 		%RechnungListContainer.add_child(button)
 
 func _on_edit_button_pressed(button: Button):
-	var next_scene = load("res://edit_rechnung.tscn").instantiate()
+	var next_scene = load("res://dialogs/bills/edit_rechnung.tscn").instantiate()
 	var list_of_rechnung = Rechnung.get_rechnung_from_file()
 	for rechnung in list_of_rechnung:
 		if rechnung.name == button.text:
@@ -42,4 +42,4 @@ func _on_back_button_pressed() -> void:
 
 
 func _on_add_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://add_rechnung.tscn")
+	get_tree().change_scene_to_file("res://dialogs/bills/add_rechnung.tscn")

@@ -3,24 +3,24 @@ extends Control
 func _ready():
 	var transactions = Transaction.get_transactions_from_file()
 	for transaction in transactions:
-		var receiverLabel = load("res://label_blueprint.tscn").instantiate()
+		var receiverLabel = load("res://presets/label_blueprint.tscn").instantiate()
 		receiverLabel.text = transaction.receiver
 		%TransactionList.add_child(receiverLabel)
 		
-		var amountLabel = load("res://label_blueprint.tscn").instantiate()
+		var amountLabel = load("res://presets/label_blueprint.tscn").instantiate()
 		amountLabel.text = str(transaction.amount)
 		%TransactionList.add_child(amountLabel)
 		
-		var payerLabel = load("res://label_blueprint.tscn").instantiate()
+		var payerLabel = load("res://presets/label_blueprint.tscn").instantiate()
 		payerLabel.text = transaction.giver
 		%TransactionList.add_child(payerLabel)
 		
-		var payedCheckBox = load("res://check_box_blueprint.tscn").instantiate()
+		var payedCheckBox = load("res://presets/check_box_blueprint.tscn").instantiate()
 		payedCheckBox.button_pressed = transaction.payed
 		%TransactionList.add_child(payedCheckBox)
 
 func _on_back_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://best_way_to_pay.tscn")
+	get_tree().change_scene_to_file("res://dialogs/transactions/best_way_to_pay.tscn")
 
 
 func _on_ok_button_pressed() -> void:
@@ -44,7 +44,7 @@ func _on_ok_button_pressed() -> void:
 				children[i - 2].queue_free()
 				children[i - 1].queue_free()
 	
-	get_tree().change_scene_to_file("res://best_way_to_pay.tscn")
+	get_tree().change_scene_to_file("res://dialogs/transactions/best_way_to_pay.tscn")
 
 func _on_add_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://add_transaction.tscn")
+	get_tree().change_scene_to_file("res://dialogs/transactions/add_transaction.tscn")

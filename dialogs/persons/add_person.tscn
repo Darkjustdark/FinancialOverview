@@ -1,15 +1,15 @@
-[gd_scene load_steps=2 format=3 uid="uid://cmyy3xpxgxrna"]
+[gd_scene load_steps=2 format=3 uid="uid://g1oxd6dmuelo"]
 
-[ext_resource type="Script" uid="uid://cg2s5gum4mgmh" path="res://person_list.gd" id="1_frj3b"]
+[ext_resource type="Script" uid="uid://cr51knkq71168" path="res://dialogs/persons/add_person.gd" id="1_gkwgg"]
 
-[node name="PersonList" type="Control"]
+[node name="AddPerson" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_frj3b")
+script = ExtResource("1_gkwgg")
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 1
@@ -18,19 +18,23 @@ anchor_right = 1.0
 offset_bottom = 23.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 50
-text = "Personen Liste"
+text = "Add Person"
 horizontal_alignment = 1
 
-[node name="PersonListContainer" type="VBoxContainer" parent="."]
+[node name="NameEdit" type="TextEdit" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
+offset_top = -23.5
+offset_bottom = 35.5
 grow_horizontal = 2
 grow_vertical = 2
-alignment = 1
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+placeholder_text = "Name"
 
 [node name="BackButton" type="Button" parent="."]
 layout_mode = 1
@@ -48,7 +52,7 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 30
 text = "Back"
 
-[node name="AddButton" type="Button" parent="."]
+[node name="OkButton" type="Button" parent="."]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -62,25 +66,8 @@ offset_bottom = -10.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 30
-text = "Add
-"
-
-[node name="RemoveButton" type="Button" parent="."]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -317.0
-offset_top = -60.0
-offset_right = -192.0
-offset_bottom = -10.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_font_sizes/font_size = 30
-text = "Remove
+text = "Ok
 "
 
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
-[connection signal="pressed" from="AddButton" to="." method="_on_add_button_pressed"]
+[connection signal="pressed" from="OkButton" to="." method="_on_ok_button_pressed"]

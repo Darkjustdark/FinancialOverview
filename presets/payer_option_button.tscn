@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dbbds3vqklgk7"]
 
-[ext_resource type="Script" uid="uid://c1h8sru541rto" path="res://payer_option_button.gd" id="1_1m6iu"]
+[ext_resource type="Script" uid="uid://c1h8sru541rto" path="res://presets/payer_option_button.gd" id="1_1m6iu"]
 
 [node name="PayerOptionButton" type="OptionButton"]
 custom_minimum_size = Vector2(130, 0)

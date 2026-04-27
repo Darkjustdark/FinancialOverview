@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dy52xu32ywjym"]
 
-[ext_resource type="Script" uid="uid://b1mc4gkwkayh" path="res://grid_container_with_titles.gd" id="1_wlb2q"]
+[ext_resource type="Script" uid="uid://b1mc4gkwkayh" path="res://presets/grid_container_with_titles.gd" id="1_wlb2q"]
 
 [node name="RechnungList" type="GridContainer"]
 anchors_preset = 15

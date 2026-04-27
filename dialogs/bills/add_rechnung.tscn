@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://qqol0u33wkcq"]
 
-[ext_resource type="Script" uid="uid://bkah12egxsogu" path="res://add_rechnung.gd" id="1_shbab"]
-[ext_resource type="PackedScene" uid="uid://dbbds3vqklgk7" path="res://payer_option_button.tscn" id="2_vavxh"]
+[ext_resource type="Script" uid="uid://bkah12egxsogu" path="res://dialogs/bills/add_rechnung.gd" id="1_shbab"]
+[ext_resource type="PackedScene" uid="uid://dbbds3vqklgk7" path="res://presets/payer_option_button.tscn" id="2_vavxh"]
 
 [node name="AddRechnung" type="Control"]
 layout_mode = 3

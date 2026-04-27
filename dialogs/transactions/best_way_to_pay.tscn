@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://dwkhbslvdu0r6"]
 
-[ext_resource type="PackedScene" uid="uid://dy52xu32ywjym" path="res://grid_container_with_titles.tscn" id="1_moejn"]
-[ext_resource type="Script" uid="uid://cndokfn38axw7" path="res://best_way_to_pay.gd" id="1_y4r22"]
+[ext_resource type="PackedScene" uid="uid://dy52xu32ywjym" path="res://presets/grid_container_with_titles.tscn" id="1_moejn"]
+[ext_resource type="Script" uid="uid://cndokfn38axw7" path="res://dialogs/transactions/best_way_to_pay.gd" id="1_y4r22"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_moejn"]
 

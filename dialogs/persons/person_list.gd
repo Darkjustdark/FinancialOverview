@@ -5,7 +5,7 @@ var persons = []
 	
 func _add_names_to_container():
 	for person in persons:
-		var label = load("res://label_blueprint.tscn").instantiate()
+		var label = load("res://presets/label_blueprint.tscn").instantiate()
 		label.text = person.name
 		%PersonListContainer.add_child(label)
 
@@ -20,7 +20,7 @@ func _ready():
 	Person.save_array_to_file(persons)
 
 func _on_add_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://add_person.tscn")
+	get_tree().change_scene_to_file("res://dialogs/persons/add_person.tscn")
 
 
 func _on_back_button_pressed() -> void:

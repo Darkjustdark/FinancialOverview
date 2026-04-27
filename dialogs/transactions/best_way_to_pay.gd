@@ -4,19 +4,19 @@ func _ready():
 	var transactions = Calculator.get_best_steps_to_pay()
 	
 	for transaction in transactions:
-		var receiverLabel = load("res://label_blueprint.tscn").instantiate()
+		var receiverLabel = load("res://presets/label_blueprint.tscn").instantiate()
 		receiverLabel.text = transaction.receiver
 		%TransactionList.add_child(receiverLabel)
 		
-		var amountLabel = load("res://label_blueprint.tscn").instantiate()
+		var amountLabel = load("res://presets/label_blueprint.tscn").instantiate()
 		amountLabel.text = str(transaction.amount)
 		%TransactionList.add_child(amountLabel)
 		
-		var payerLabel = load("res://label_blueprint.tscn").instantiate()
+		var payerLabel = load("res://presets/label_blueprint.tscn").instantiate()
 		payerLabel.text = transaction.giver
 		%TransactionList.add_child(payerLabel)
 		
-		var payedCheckBox = load("res://check_box_blueprint.tscn").instantiate()
+		var payedCheckBox = load("res://presets/check_box_blueprint.tscn").instantiate()
 		payedCheckBox.button_pressed = transaction.payed
 		%TransactionList.add_child(payedCheckBox)
 			
@@ -43,4 +43,4 @@ func _on_save_button_pressed() -> void:
 
 
 func _on_edit_payed_transactions_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://edit_payed_transactions.tscn")
+	get_tree().change_scene_to_file("res://dialogs/transactions/edit_payed_transactions.tscn")

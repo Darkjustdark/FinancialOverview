@@ -5,15 +5,15 @@ func _selected_person_to_form():
 	%SaldoLabel.text = str(Calculator.get_person_saldo(Person.get_person_by_name(personName)))
 	var list_of_participations = Calculator.get_participated_activities(personName)
 	for rechnung in list_of_participations:
-		var nameLabel = load("res://label_blueprint.tscn").instantiate()
+		var nameLabel = load("res://presets/label_blueprint.tscn").instantiate()
 		nameLabel.text = rechnung.name
 		%RechnungList.add_child(nameLabel)
 		
-		var pricePerPersonlabel = load("res://label_blueprint.tscn").instantiate()
+		var pricePerPersonlabel = load("res://presets/label_blueprint.tscn").instantiate()
 		pricePerPersonlabel.text = str(Calculator.get_price_for_person(personName, rechnung))
 		%RechnungList.add_child(pricePerPersonlabel)
 		
-		var priceLabel = load("res://label_blueprint.tscn").instantiate()
+		var priceLabel = load("res://presets/label_blueprint.tscn").instantiate()
 		priceLabel.text = str(rechnung.price)
 		%RechnungList.add_child(priceLabel)
 
