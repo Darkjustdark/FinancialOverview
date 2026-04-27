@@ -1,0 +1,68 @@
+[gd_scene load_steps=2 format=3 uid="uid://bg1yw0uiaa50b"]
+
+[ext_resource type="Script" uid="uid://u500uhhihpsl" path="res://main_window.gd" id="1_n7l54"]
+
+[node name="MainWindow" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n7l54")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 69.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "Financial Overview"
+horizontal_alignment = 1
+
+[node name="Menu" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -68.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PersonList" type="Button" parent="Menu"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 40
+text = "Personen Liste"
+
+[node name="RechnungList" type="Button" parent="Menu"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 40
+text = "Rechnungen Liste"
+
+[node name="PersonSaldo" type="Button" parent="Menu"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 40
+text = "Person saldo
+"
+
+[node name="BestWayToPay" type="Button" parent="Menu"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 40
+text = "Bester Weg zu zahlen
+"
+
+[connection signal="pressed" from="Menu/PersonList" to="." method="_on_person_list_pressed"]
+[connection signal="pressed" from="Menu/RechnungList" to="." method="_on_rechnung_list_pressed"]
+[connection signal="pressed" from="Menu/PersonSaldo" to="." method="_on_person_saldo_pressed"]
+[connection signal="pressed" from="Menu/BestWayToPay" to="." method="_on_best_way_to_pay_pressed"]

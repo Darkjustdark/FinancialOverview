@@ -1,0 +1,140 @@
+[gd_scene load_steps=5 format=3 uid="uid://b3tw654dbyn5h"]
+
+[ext_resource type="PackedScene" uid="uid://dbbds3vqklgk7" path="res://payer_option_button.tscn" id="1_cto1t"]
+[ext_resource type="Script" uid="uid://bv0hvodbjagoa" path="res://person_saldo.gd" id="1_f23qm"]
+[ext_resource type="PackedScene" uid="uid://dy52xu32ywjym" path="res://grid_container_with_titles.tscn" id="3_bpg25"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bpg25"]
+
+[node name="PersonSaldo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f23qm")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "Person Saldo"
+horizontal_alignment = 1
+
+[node name="NamePanel" type="Panel" parent="."]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 80.0
+offset_right = 296.0
+offset_bottom = 135.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="NamePanel"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 272.0
+offset_bottom = 51.0
+
+[node name="Label" type="Label" parent="NamePanel/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 30
+text = " Name "
+
+[node name="Payer" parent="NamePanel/HBoxContainer" instance=ExtResource("1_cto1t")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SaldoPanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 80.0
+offset_right = 676.0
+offset_bottom = 135.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SaldoPanel"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 272.0
+offset_bottom = 51.0
+
+[node name="NameLabel" type="Label" parent="SaldoPanel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 30
+text = " Saldo "
+
+[node name="SaldoLabel" type="Label" parent="SaldoPanel/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 30
+
+[node name="DataPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -550.0
+offset_top = 160.0
+offset_right = 550.0
+offset_bottom = 580.0
+grow_horizontal = 2
+
+[node name="RechnungList" parent="DataPanel" instance=ExtResource("3_bpg25")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="Label4" type="Label" parent="DataPanel/RechnungList"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_bpg25")
+text = "Aktivität"
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="DataPanel/RechnungList"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_bpg25")
+text = "Verbindlichkeit"
+horizontal_alignment = 1
+
+[node name="Label6" type="Label" parent="DataPanel/RechnungList"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_bpg25")
+text = "Gesamt Preis"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -87.0
+offset_top = -60.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "Back"
+
+[connection signal="item_selected" from="NamePanel/HBoxContainer/Payer" to="." method="_on_payer_option_button_item_selected"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
